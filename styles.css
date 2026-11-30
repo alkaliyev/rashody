@@ -218,6 +218,29 @@ button:active {
   white-space: nowrap;
 }
 
+.report__categories {
+  margin-top: 16px;
+}
+
+.report__categories h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.report__category-list {
+  margin: 0;
+  padding-left: 28px;
+}
+
+.report__category-list li + li {
+  margin-top: 6px;
+}
+
+.report__empty {
+  margin: 0;
+  color: #5f5a52;
+}
+
 .report__comparison {
   margin: 12px 0 0;
   color: #5f5a52;

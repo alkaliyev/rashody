@@ -37,6 +37,8 @@ const monthBudgetBalance = document.querySelector("#month-budget-balance");
 const reportPeriod = document.querySelector("#report-period");
 const reportTotal = document.querySelector("#report-total");
 const reportComparison = document.querySelector("#report-comparison");
+const reportCategoryList = document.querySelector("#report-category-list");
+const reportCategoryEmpty = document.querySelector("#report-category-empty");
 const categoryTotalOutputs = {
   Еда: document.querySelector("#category-total-food"),
   Транспорт: document.querySelector("#category-total-transport"),
@@ -356,7 +358,7 @@ function render() {
 
   renderBudgetTotal();
   renderMonthBudgetBalance(totals.total);
-  renderMonthlyReport(totals.total);
+  renderMonthlyReport(totals);
 }
 
 function fillBudgetInputs() {
@@ -386,16 +388,17 @@ function getBudgetTotal() {
   return CATEGORY_NAMES.reduce((sum, category) => sum + budgetLimits[category], 0);
 }
 
-function renderMonthlyReport(currentTotal) {
+function renderMonthlyReport(currentTotals) {
   const now = new Date();
   const previousMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const previousTotal = getMonthTotals(previousMonth.getFullYear(), previousMonth.getMonth()).total;
-  const difference = currentTotal - previousTotal;
-  const formattedTotal = formatMoney(currentTotal);
+  const difference = currentTotals.total - previousTotal;
+  const formattedTotal = formatMoney(currentTotals.total);
 
   reportPeriod.textContent = `${MONTH_NAMES[now.getMonth()]} ${now.getFullYear()}`;
   reportTotal.value = formattedTotal;
   reportTotal.textContent = formattedTotal;
+  renderReportCategories(currentTotals.byCategory);
 
   if (difference > 0) {
     reportComparison.textContent = `На ${formatMoney(difference)} больше, чем в прошлом месяце`;
@@ -408,6 +411,26 @@ function renderMonthlyReport(currentTotal) {
   }
 
   reportComparison.textContent = "Столько же, сколько в прошлом месяце";
+}
+
+function renderReportCategories(totalsByCategory) {
+  const topCategories = CATEGORY_NAMES
+    .map((category, index) => ({ category, index, total: totalsByCategory[category] }))
+    .filter((item) => item.total > 0)
+    .sort((first, second) => second.total - first.total || first.index - second.index)
+    .slice(0, 3);
+
+  reportCategoryList.replaceChildren();
+  reportCategoryList.hidden = topCategories.length === 0;
+  reportCategoryEmpty.hidden = topCategories.length > 0;
+
+  const fragment = document.createDocumentFragment();
+  topCategories.forEach((item) => {
+    const listItem = document.createElement("li");
+    listItem.textContent = `${item.category} — ${formatMoney(item.total)}`;
+    fragment.append(listItem);
+  });
+  reportCategoryList.append(fragment);
 }
 
 function createExpenseItem(expense) {

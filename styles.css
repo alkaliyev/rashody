@@ -191,6 +191,7 @@ button:active {
 
 .report {
   margin-top: 20px;
+  overflow-wrap: anywhere;
 }
 
 .report h2 {

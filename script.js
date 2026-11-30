@@ -4,6 +4,20 @@ const STORAGE_KEY = "rashody.expenses.v1";
 const BUDGET_STORAGE_KEY = "rashody.budget.v1";
 const CATEGORY_NAMES = ["Еда", "Транспорт", "Дом", "Рассрочки", "Другое"];
 const CATEGORIES = new Set(CATEGORY_NAMES);
+const MONTH_NAMES = [
+  "Январь",
+  "Февраль",
+  "Март",
+  "Апрель",
+  "Май",
+  "Июнь",
+  "Июль",
+  "Август",
+  "Сентябрь",
+  "Октябрь",
+  "Ноябрь",
+  "Декабрь",
+];
 
 const form = document.querySelector("#expense-form");
 const formTitle = document.querySelector("#form-title");
@@ -20,6 +34,9 @@ const monthTotal = document.querySelector("#month-total");
 const monthBudgetStatus = document.querySelector("#month-budget-status");
 const monthBudgetLabel = document.querySelector("#month-budget-label");
 const monthBudgetBalance = document.querySelector("#month-budget-balance");
+const reportPeriod = document.querySelector("#report-period");
+const reportTotal = document.querySelector("#report-total");
+const reportComparison = document.querySelector("#report-comparison");
 const categoryTotalOutputs = {
   Еда: document.querySelector("#category-total-food"),
   Транспорт: document.querySelector("#category-total-transport"),
@@ -339,6 +356,7 @@ function render() {
 
   renderBudgetTotal();
   renderMonthBudgetBalance(totals.total);
+  renderMonthlyReport(totals.total);
 }
 
 function fillBudgetInputs() {
@@ -366,6 +384,30 @@ function renderMonthBudgetBalance(expensesTotal) {
 
 function getBudgetTotal() {
   return CATEGORY_NAMES.reduce((sum, category) => sum + budgetLimits[category], 0);
+}
+
+function renderMonthlyReport(currentTotal) {
+  const now = new Date();
+  const previousMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const previousTotal = getMonthTotals(previousMonth.getFullYear(), previousMonth.getMonth()).total;
+  const difference = currentTotal - previousTotal;
+  const formattedTotal = formatMoney(currentTotal);
+
+  reportPeriod.textContent = `${MONTH_NAMES[now.getMonth()]} ${now.getFullYear()}`;
+  reportTotal.value = formattedTotal;
+  reportTotal.textContent = formattedTotal;
+
+  if (difference > 0) {
+    reportComparison.textContent = `На ${formatMoney(difference)} больше, чем в прошлом месяце`;
+    return;
+  }
+
+  if (difference < 0) {
+    reportComparison.textContent = `На ${formatMoney(Math.abs(difference))} меньше, чем в прошлом месяце`;
+    return;
+  }
+
+  reportComparison.textContent = "Столько же, сколько в прошлом месяце";
 }
 
 function createExpenseItem(expense) {
@@ -465,11 +507,15 @@ function deleteExpense(expense) {
 
 function getCurrentMonthTotals() {
   const now = new Date();
-  const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-`;
+  return getMonthTotals(now.getFullYear(), now.getMonth());
+}
+
+function getMonthTotals(year, monthIndex) {
+  const monthPrefix = `${year}-${String(monthIndex + 1).padStart(2, "0")}-`;
   const byCategory = Object.fromEntries(CATEGORY_NAMES.map((category) => [category, 0]));
 
   expenses.forEach((expense) => {
-    if (expense.date.startsWith(currentMonth)) {
+    if (expense.date.startsWith(monthPrefix)) {
       byCategory[expense.category] += expense.amount;
     }
   });

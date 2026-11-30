@@ -39,6 +39,8 @@ const reportTotal = document.querySelector("#report-total");
 const reportComparison = document.querySelector("#report-comparison");
 const reportCategoryList = document.querySelector("#report-category-list");
 const reportCategoryEmpty = document.querySelector("#report-category-empty");
+const reportCopyButton = document.querySelector("#report-copy");
+const reportCopyStatus = document.querySelector("#report-copy-status");
 const categoryTotalOutputs = {
   Еда: document.querySelector("#category-total-food"),
   Транспорт: document.querySelector("#category-total-transport"),
@@ -216,6 +218,15 @@ CATEGORY_NAMES.forEach((category) => {
       clearFieldError(field.input, field.error);
     }
   });
+});
+
+reportCopyButton.addEventListener("click", async () => {
+  try {
+    await copyText(getMonthlyReportText());
+    reportCopyStatus.textContent = "Отчёт скопирован";
+  } catch {
+    reportCopyStatus.textContent = "Не удалось скопировать отчёт";
+  }
 });
 
 function parseAmount(value) {
@@ -398,6 +409,7 @@ function renderMonthlyReport(currentTotals) {
   reportPeriod.textContent = `${MONTH_NAMES[now.getMonth()]} ${now.getFullYear()}`;
   reportTotal.value = formattedTotal;
   reportTotal.textContent = formattedTotal;
+  reportCopyStatus.textContent = "";
   renderReportCategories(currentTotals.byCategory);
 
   if (difference > 0) {
@@ -431,6 +443,42 @@ function renderReportCategories(totalsByCategory) {
     fragment.append(listItem);
   });
   reportCategoryList.append(fragment);
+}
+
+function getMonthlyReportText() {
+  const categoryLines = reportCategoryList.hidden
+    ? [reportCategoryEmpty.textContent]
+    : Array.from(reportCategoryList.children, (item, index) => `${index + 1}. ${item.textContent}`);
+
+  return [
+    `Отчёт за ${reportPeriod.textContent.toLowerCase()}`,
+    `Итог: ${reportTotal.textContent}`,
+    "Самые затратные категории:",
+    ...categoryLines,
+    reportComparison.textContent,
+  ].join("\n");
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  document.body.append(textArea);
+  textArea.select();
+
+  const copied = document.execCommand("copy");
+  textArea.remove();
+
+  if (!copied) {
+    throw new Error("Copy is not supported");
+  }
 }
 
 function createExpenseItem(expense) {

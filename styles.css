@@ -247,6 +247,20 @@ button:active {
   line-height: 1.45;
 }
 
+.report__copy {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+}
+
+.report__copy-status {
+  min-height: 1.45em;
+  margin: 8px 0 0;
+  color: #5f5a52;
+  line-height: 1.45;
+  text-align: center;
+}
+
 .summary {
   display: flex;
   flex-wrap: wrap;

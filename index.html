@@ -44,6 +44,8 @@
         --text-body-small--line-height: 1.25rem;
         --text-label-large: 1.1rem;
         --text-label-large--line-height: 1.5rem;
+        --text-label-medium: 0.92rem;
+        --text-label-medium--line-height: 1.25rem;
         --text-label: 0.82rem;
         --text-label--line-height: 1rem;
         --text-label--letter-spacing: 0.06em;
@@ -73,9 +75,10 @@
         <h2 class="mb-5 text-title font-bold" id="form-title">Новая трата</h2>
 
         <form id="expense-form" novalidate>
-          <div class="field">
-            <label for="amount">Сумма, ₸</label>
+          <div class="mb-4">
+            <label class="mb-[7px] block text-label-medium font-bold" for="amount">Сумма, ₸</label>
             <input
+              class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container aria-invalid:border-error"
               id="amount"
               name="amount"
               type="text"
@@ -85,12 +88,12 @@
               aria-describedby="amount-error"
               required
             >
-            <p class="field__error" id="amount-error" role="alert"></p>
+            <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="amount-error" role="alert"></p>
           </div>
 
-          <div class="field">
-            <label for="category">Категория</label>
-            <select id="category" name="category">
+          <div class="mb-4">
+            <label class="mb-[7px] block text-label-medium font-bold" for="category">Категория</label>
+            <select class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container" id="category" name="category">
               <option value="Еда">Еда</option>
               <option value="Транспорт">Транспорт</option>
               <option value="Дом">Дом</option>
@@ -99,14 +102,15 @@
             </select>
           </div>
 
-          <div class="field">
-            <label for="date">Дата</label>
-            <input id="date" name="date" type="date" required>
+          <div class="mb-4">
+            <label class="mb-[7px] block text-label-medium font-bold" for="date">Дата</label>
+            <input class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container" id="date" name="date" type="date" required>
           </div>
 
-          <div class="field">
-            <label for="comment">Комментарий <span>(необязательно)</span></label>
+          <div class="mb-4">
+            <label class="mb-[7px] block text-label-medium font-bold" for="comment">Комментарий <span class="font-normal text-on-surface-variant">(необязательно)</span></label>
             <input
+              class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container"
               id="comment"
               name="comment"
               type="text"
@@ -133,10 +137,11 @@
         </div>
 
         <form id="budget-form" novalidate>
-          <div class="budget__fields">
-            <div class="field budget__field">
-              <label for="budget-food">Еда, ₸</label>
+          <div class="grid gap-x-4 min-[520px]:grid-cols-2">
+            <div class="mb-4 min-w-0">
+              <label class="mb-[7px] block text-label-medium font-bold" for="budget-food">Еда, ₸</label>
               <input
+                class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container aria-invalid:border-error"
                 id="budget-food"
                 name="food"
                 type="text"
@@ -144,12 +149,13 @@
                 autocomplete="off"
                 aria-describedby="budget-food-error"
               >
-              <p class="field__error" id="budget-food-error" role="alert"></p>
+              <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="budget-food-error" role="alert"></p>
             </div>
 
-            <div class="field budget__field">
-              <label for="budget-transport">Транспорт, ₸</label>
+            <div class="mb-4 min-w-0">
+              <label class="mb-[7px] block text-label-medium font-bold" for="budget-transport">Транспорт, ₸</label>
               <input
+                class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container aria-invalid:border-error"
                 id="budget-transport"
                 name="transport"
                 type="text"
@@ -157,12 +163,13 @@
                 autocomplete="off"
                 aria-describedby="budget-transport-error"
               >
-              <p class="field__error" id="budget-transport-error" role="alert"></p>
+              <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="budget-transport-error" role="alert"></p>
             </div>
 
-            <div class="field budget__field">
-              <label for="budget-home">Дом, ₸</label>
+            <div class="mb-4 min-w-0">
+              <label class="mb-[7px] block text-label-medium font-bold" for="budget-home">Дом, ₸</label>
               <input
+                class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container aria-invalid:border-error"
                 id="budget-home"
                 name="home"
                 type="text"
@@ -170,12 +177,13 @@
                 autocomplete="off"
                 aria-describedby="budget-home-error"
               >
-              <p class="field__error" id="budget-home-error" role="alert"></p>
+              <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="budget-home-error" role="alert"></p>
             </div>
 
-            <div class="field budget__field">
-              <label for="budget-installments">Рассрочки, ₸</label>
+            <div class="mb-4 min-w-0">
+              <label class="mb-[7px] block text-label-medium font-bold" for="budget-installments">Рассрочки, ₸</label>
               <input
+                class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container aria-invalid:border-error"
                 id="budget-installments"
                 name="installments"
                 type="text"
@@ -183,12 +191,13 @@
                 autocomplete="off"
                 aria-describedby="budget-installments-error"
               >
-              <p class="field__error" id="budget-installments-error" role="alert"></p>
+              <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="budget-installments-error" role="alert"></p>
             </div>
 
-            <div class="field budget__field">
-              <label for="budget-other">Другое, ₸</label>
+            <div class="mb-4 min-w-0 min-[520px]:col-span-2">
+              <label class="mb-[7px] block text-label-medium font-bold" for="budget-other">Другое, ₸</label>
               <input
+                class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container aria-invalid:border-error"
                 id="budget-other"
                 name="other"
                 type="text"
@@ -196,7 +205,7 @@
                 autocomplete="off"
                 aria-describedby="budget-other-error"
               >
-              <p class="field__error" id="budget-other-error" role="alert"></p>
+              <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="budget-other-error" role="alert"></p>
             </div>
           </div>
 

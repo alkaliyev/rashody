@@ -364,7 +364,11 @@ function render() {
     categoryRemainingOutputs[category].value = formattedRemaining;
     categoryRemainingOutputs[category].textContent = formattedRemaining;
     statusLabel.textContent = isOverrun ? "Перерасход:" : "Осталось";
-    statusLabel.parentElement.classList.toggle("category-totals__status--overrun", isOverrun);
+    statusLabel.parentElement.classList.toggle("bg-error-container", isOverrun);
+    statusLabel.parentElement.classList.toggle("text-on-error-container", isOverrun);
+    statusLabel.parentElement.classList.toggle("font-extrabold", isOverrun);
+    statusLabel.classList.toggle("text-on-surface-variant", !isOverrun);
+    statusLabel.classList.toggle("text-on-error-container", isOverrun);
   });
 
   renderBudgetTotal();
@@ -392,7 +396,12 @@ function renderMonthBudgetBalance(expensesTotal) {
   monthBudgetLabel.textContent = isOverrun ? "Перерасход бюджета:" : "Остаток бюджета";
   monthBudgetBalance.value = formattedBalance;
   monthBudgetBalance.textContent = formattedBalance;
-  monthBudgetStatus.classList.toggle("month-balance--overrun", isOverrun);
+  monthBudgetStatus.classList.toggle("border-outline-variant", !isOverrun);
+  monthBudgetStatus.classList.toggle("bg-primary-container", !isOverrun);
+  monthBudgetStatus.classList.toggle("text-on-primary-container", !isOverrun);
+  monthBudgetStatus.classList.toggle("border-error", isOverrun);
+  monthBudgetStatus.classList.toggle("bg-error-container", isOverrun);
+  monthBudgetStatus.classList.toggle("text-on-error-container", isOverrun);
 }
 
 function getBudgetTotal() {
@@ -483,31 +492,31 @@ async function copyText(text) {
 
 function createExpenseItem(expense) {
   const item = document.createElement("li");
-  item.className = "expense-item";
+  item.className = "grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-[5px] rounded-large border border-outline-variant bg-surface p-4 shadow-level-1";
 
   const category = document.createElement("p");
-  category.className = "expense-item__category";
+  category.className = "m-0 font-extrabold";
   category.textContent = expense.category;
 
   const amount = document.createElement("p");
-  amount.className = "expense-item__amount";
+  amount.className = "m-0 font-extrabold whitespace-nowrap";
   amount.textContent = formatMoney(expense.amount);
 
   const date = document.createElement("p");
-  date.className = "expense-item__date";
+  date.className = "m-0 text-body-small text-on-surface-variant";
   date.textContent = formatDate(expense.date);
 
   item.append(category, amount, date);
 
   if (expense.comment) {
     const comment = document.createElement("p");
-    comment.className = "expense-item__comment";
+    comment.className = "col-span-full m-0 text-body-small text-on-surface [overflow-wrap:anywhere]";
     comment.textContent = expense.comment;
     item.append(comment);
   }
 
   const actions = document.createElement("div");
-  actions.className = "expense-item__actions";
+  actions.className = "expense-item__actions col-span-full mt-[7px] grid grid-cols-2 gap-2";
   actions.append(
     createExpenseActionButton("Изменить", "edit", expense),
     createExpenseActionButton("Удалить", "delete", expense)

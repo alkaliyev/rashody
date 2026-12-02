@@ -18,6 +18,10 @@
         --color-on-surface-variant: #524346;
         --color-outline: #716064;
         --color-outline-variant: #d7c1c5;
+        --color-error: #ba1a1a;
+        --color-on-error: #ffffff;
+        --color-error-container: #ffdad6;
+        --color-on-error-container: #410002;
 
         --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
@@ -26,13 +30,24 @@
         --text-display--letter-spacing: -0.04em;
         --text-headline: 1.75rem;
         --text-headline--line-height: 2.25rem;
+        --text-title-large: clamp(1.35rem, 7vw, 1.85rem);
+        --text-title-large--line-height: 2.25rem;
+        --text-title-medium: 1.35rem;
+        --text-title-medium--line-height: 1.75rem;
         --text-title: 1.3rem;
         --text-title--line-height: 1.75rem;
+        --text-title-small: 1.2rem;
+        --text-title-small--line-height: 1.5rem;
         --text-body: 1rem;
         --text-body--line-height: 1.5rem;
+        --text-body-small: 0.9rem;
+        --text-body-small--line-height: 1.25rem;
+        --text-label-large: 1.1rem;
+        --text-label-large--line-height: 1.5rem;
         --text-label: 0.82rem;
         --text-label--line-height: 1rem;
         --text-label--letter-spacing: 0.06em;
+        --tracking-tight-number: -0.03em;
 
         --radius-extra-small: 4px;
         --radius-small: 8px;
@@ -54,8 +69,8 @@
         <h1 class="m-0 text-display font-bold text-primary">Мои расходы</h1>
       </header>
 
-      <section class="card" aria-labelledby="form-title">
-        <h2 id="form-title">Новая трата</h2>
+      <section class="card rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 min-[520px]:p-[26px]" aria-labelledby="form-title">
+        <h2 class="mb-5 text-title font-bold" id="form-title">Новая трата</h2>
 
         <form id="expense-form" novalidate>
           <div class="field">
@@ -108,13 +123,13 @@
         </form>
       </section>
 
-      <section class="card budget" aria-labelledby="budget-title">
-        <div class="budget__header">
+      <section class="card mt-5 rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 min-[520px]:p-[26px]" aria-labelledby="budget-title">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="summary__label">На текущий месяц</p>
-            <h2 id="budget-title">Бюджет на месяц</h2>
+            <p class="m-0 mb-1 text-label font-bold text-on-surface-variant uppercase">На текущий месяц</p>
+            <h2 class="m-0 text-title font-bold" id="budget-title">Бюджет на месяц</h2>
           </div>
-          <output class="budget__total" id="budget-total">0 ₸</output>
+          <output class="shrink-0 text-title-medium font-extrabold tracking-tight-number whitespace-nowrap" id="budget-total">0 ₸</output>
         </div>
 
         <form id="budget-form" novalidate>
@@ -189,128 +204,128 @@
         </form>
       </section>
 
-      <section class="card report" aria-labelledby="report-title">
-        <p class="summary__label" id="report-period"></p>
-        <h2 id="report-title">Отчёт за месяц</h2>
+      <section class="card mt-5 rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 [overflow-wrap:anywhere] min-[520px]:p-[26px]" aria-labelledby="report-title">
+        <p class="m-0 mb-1 text-label font-bold text-on-surface-variant uppercase" id="report-period"></p>
+        <h2 class="mb-4 text-title font-bold" id="report-title">Отчёт за месяц</h2>
 
-        <div class="report__total">
+        <div class="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-medium border border-outline-variant bg-surface px-[14px] py-[11px] font-bold">
           <span>Итог месяца</span>
-          <output id="report-total">0 ₸</output>
+          <output class="shrink-0 text-title-small font-extrabold whitespace-nowrap" id="report-total">0 ₸</output>
         </div>
-        <div class="report__categories">
-          <h3>Самые затратные категории</h3>
-          <ol class="report__category-list" id="report-category-list"></ol>
-          <p class="report__empty" id="report-category-empty" hidden>В этом месяце трат нет</p>
+        <div class="mt-4">
+          <h3 class="m-0 mb-2 text-body font-bold">Самые затратные категории</h3>
+          <ol class="m-0 list-decimal space-y-[6px] pl-7" id="report-category-list"></ol>
+          <p class="m-0 text-on-surface-variant" id="report-category-empty" hidden>В этом месяце трат нет</p>
         </div>
-        <p class="report__comparison" id="report-comparison"></p>
+        <p class="mt-3 mb-0 text-body text-on-surface-variant" id="report-comparison"></p>
         <button class="button--secondary report__copy" type="button" id="report-copy">Скопировать отчёт</button>
-        <p class="report__copy-status" id="report-copy-status" aria-live="polite"></p>
+        <p class="mt-2 mb-0 min-h-[1.5rem] text-center text-body text-on-surface-variant" id="report-copy-status" aria-live="polite"></p>
       </section>
 
-      <section class="expenses" aria-labelledby="expenses-title">
-        <div class="summary">
+      <section class="mt-7" aria-labelledby="expenses-title">
+        <div class="mb-[14px] flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p class="summary__label">За текущий месяц</p>
-            <h2 id="expenses-title">Траты</h2>
+            <p class="m-0 mb-1 text-label font-bold text-on-surface-variant uppercase">За текущий месяц</p>
+            <h2 class="m-0 text-title font-bold" id="expenses-title">Траты</h2>
           </div>
-          <output class="summary__total" id="month-total">0 ₸</output>
+          <output class="shrink-0 text-title-large font-extrabold tracking-tight-number" id="month-total">0 ₸</output>
         </div>
 
-        <div class="month-balance" id="month-budget-status" aria-live="polite">
+        <div class="mb-[14px] flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-medium border border-outline-variant bg-primary-container px-[14px] py-[11px] font-bold text-on-primary-container" id="month-budget-status" aria-live="polite">
           <span id="month-budget-label">Остаток бюджета</span>
-          <output id="month-budget-balance">0 ₸</output>
+          <output class="shrink-0 text-label-large font-extrabold whitespace-nowrap" id="month-budget-balance">0 ₸</output>
         </div>
 
-        <ul class="category-totals" aria-label="Итоги по категориям">
-          <li>
-            <p class="category-totals__name">Еда</p>
-            <dl class="category-totals__details">
-              <div>
-                <dt>Лимит</dt>
+        <ul class="mb-4 grid list-none gap-px overflow-hidden rounded-large border border-outline-variant bg-outline-variant p-0 min-[520px]:grid-cols-2 [&_dd]:m-0 [&_output]:shrink-0 [&_output]:font-extrabold [&_output]:whitespace-nowrap" aria-label="Итоги по категориям">
+          <li class="min-h-11 bg-surface p-[14px]">
+            <p class="mb-[10px] font-extrabold">Еда</p>
+            <dl class="m-0 grid gap-[7px]">
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Лимит</dt>
                 <dd><output id="category-limit-food">0 ₸</output></dd>
               </div>
-              <div>
-                <dt>Потрачено</dt>
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Потрачено</dt>
                 <dd><output id="category-total-food">0 ₸</output></dd>
               </div>
-              <div class="category-totals__status">
-                <dt id="category-status-label-food">Осталось</dt>
+              <div class="mx-[-7px] mt-px mb-[-5px] flex items-center justify-between gap-4 rounded-small px-[7px] py-[6px]">
+                <dt class="text-body-small text-on-surface-variant" id="category-status-label-food">Осталось</dt>
                 <dd><output id="category-remaining-food">0 ₸</output></dd>
               </div>
             </dl>
           </li>
-          <li>
-            <p class="category-totals__name">Транспорт</p>
-            <dl class="category-totals__details">
-              <div>
-                <dt>Лимит</dt>
+          <li class="min-h-11 bg-surface p-[14px]">
+            <p class="mb-[10px] font-extrabold">Транспорт</p>
+            <dl class="m-0 grid gap-[7px]">
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Лимит</dt>
                 <dd><output id="category-limit-transport">0 ₸</output></dd>
               </div>
-              <div>
-                <dt>Потрачено</dt>
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Потрачено</dt>
                 <dd><output id="category-total-transport">0 ₸</output></dd>
               </div>
-              <div class="category-totals__status">
-                <dt id="category-status-label-transport">Осталось</dt>
+              <div class="mx-[-7px] mt-px mb-[-5px] flex items-center justify-between gap-4 rounded-small px-[7px] py-[6px]">
+                <dt class="text-body-small text-on-surface-variant" id="category-status-label-transport">Осталось</dt>
                 <dd><output id="category-remaining-transport">0 ₸</output></dd>
               </div>
             </dl>
           </li>
-          <li>
-            <p class="category-totals__name">Дом</p>
-            <dl class="category-totals__details">
-              <div>
-                <dt>Лимит</dt>
+          <li class="min-h-11 bg-surface p-[14px]">
+            <p class="mb-[10px] font-extrabold">Дом</p>
+            <dl class="m-0 grid gap-[7px]">
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Лимит</dt>
                 <dd><output id="category-limit-home">0 ₸</output></dd>
               </div>
-              <div>
-                <dt>Потрачено</dt>
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Потрачено</dt>
                 <dd><output id="category-total-home">0 ₸</output></dd>
               </div>
-              <div class="category-totals__status">
-                <dt id="category-status-label-home">Осталось</dt>
+              <div class="mx-[-7px] mt-px mb-[-5px] flex items-center justify-between gap-4 rounded-small px-[7px] py-[6px]">
+                <dt class="text-body-small text-on-surface-variant" id="category-status-label-home">Осталось</dt>
                 <dd><output id="category-remaining-home">0 ₸</output></dd>
               </div>
             </dl>
           </li>
-          <li>
-            <p class="category-totals__name">Рассрочки</p>
-            <dl class="category-totals__details">
-              <div>
-                <dt>Лимит</dt>
+          <li class="min-h-11 bg-surface p-[14px]">
+            <p class="mb-[10px] font-extrabold">Рассрочки</p>
+            <dl class="m-0 grid gap-[7px]">
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Лимит</dt>
                 <dd><output id="category-limit-installments">0 ₸</output></dd>
               </div>
-              <div>
-                <dt>Потрачено</dt>
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Потрачено</dt>
                 <dd><output id="category-total-installments">0 ₸</output></dd>
               </div>
-              <div class="category-totals__status">
-                <dt id="category-status-label-installments">Осталось</dt>
+              <div class="mx-[-7px] mt-px mb-[-5px] flex items-center justify-between gap-4 rounded-small px-[7px] py-[6px]">
+                <dt class="text-body-small text-on-surface-variant" id="category-status-label-installments">Осталось</dt>
                 <dd><output id="category-remaining-installments">0 ₸</output></dd>
               </div>
             </dl>
           </li>
-          <li>
-            <p class="category-totals__name">Другое</p>
-            <dl class="category-totals__details">
-              <div>
-                <dt>Лимит</dt>
+          <li class="min-h-11 bg-surface p-[14px] min-[520px]:col-span-2">
+            <p class="mb-[10px] font-extrabold">Другое</p>
+            <dl class="m-0 grid gap-[7px]">
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Лимит</dt>
                 <dd><output id="category-limit-other">0 ₸</output></dd>
               </div>
-              <div>
-                <dt>Потрачено</dt>
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-body-small text-on-surface-variant">Потрачено</dt>
                 <dd><output id="category-total-other">0 ₸</output></dd>
               </div>
-              <div class="category-totals__status">
-                <dt id="category-status-label-other">Осталось</dt>
+              <div class="mx-[-7px] mt-px mb-[-5px] flex items-center justify-between gap-4 rounded-small px-[7px] py-[6px]">
+                <dt class="text-body-small text-on-surface-variant" id="category-status-label-other">Осталось</dt>
                 <dd><output id="category-remaining-other">0 ₸</output></dd>
               </div>
             </dl>
           </li>
         </ul>
 
-        <p class="empty-state" id="empty-state">Пока трат нет</p>
-        <ul class="expense-list" id="expense-list" aria-live="polite"></ul>
+        <p class="m-0 rounded-large border border-dashed border-outline px-[18px] py-7 text-center text-on-surface-variant" id="empty-state">Пока трат нет</p>
+        <ul class="m-0 grid list-none gap-[10px] p-0" id="expense-list" aria-live="polite"></ul>
       </section>
     </main>
 

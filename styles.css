@@ -1,40 +1,9 @@
-:root {
-  color-scheme: light;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #25231f;
-  background: #f5f2eb;
-  font-synthesis: none;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  min-width: 320px;
-  margin: 0;
-  background:
-    radial-gradient(circle at top right, rgba(222, 119, 74, 0.14), transparent 32rem),
-    #f5f2eb;
-}
-
 button,
 input,
 select {
   font: inherit;
 }
 
-.page {
-  width: min(100%, 620px);
-  margin: 0 auto;
-  padding: 32px 16px 48px;
-}
-
-.page__header {
-  margin-bottom: 24px;
-}
-
-.eyebrow,
 .summary__label {
   margin: 0 0 4px;
   color: #716b61;
@@ -44,17 +13,9 @@ select {
   text-transform: uppercase;
 }
 
-h1,
 h2,
 p {
   margin-top: 0;
-}
-
-h1 {
-  margin-bottom: 0;
-  font-size: clamp(2rem, 10vw, 3rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
 }
 
 h2 {
@@ -447,10 +408,6 @@ button:active {
 }
 
 @media (min-width: 520px) {
-  .page {
-    padding-inline: 24px;
-  }
-
   .card {
     padding: 26px;
   }

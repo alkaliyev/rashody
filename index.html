@@ -67,13 +67,13 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body class="m-0 min-w-80 bg-surface font-sans text-on-surface [color-scheme:light] [font-synthesis:none]">
-    <main class="mx-auto w-full max-w-[620px] px-4 pt-8 pb-12 min-[520px]:px-6 lg:max-w-[1280px] lg:px-8">
+    <main class="mx-auto w-full max-w-[620px] px-4 pt-8 pb-12 sm:px-6 lg:max-w-[1280px] lg:px-8">
       <header class="mb-6">
         <p class="m-0 mb-1 text-label font-bold text-on-surface-variant uppercase">Личный бюджет</p>
         <h1 class="m-0 text-display font-bold text-primary">Мои расходы</h1>
       </header>
 
-      <section class="card rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 min-[520px]:p-[26px]" aria-labelledby="form-title">
+      <section class="card rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 sm:p-[26px]" aria-labelledby="form-title">
         <h2 class="mb-5 text-title font-bold" id="form-title">Новая трата</h2>
 
         <form id="expense-form" novalidate>
@@ -129,7 +129,7 @@
         </form>
       </section>
 
-      <section class="card mt-5 rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 min-[520px]:p-[26px]" aria-labelledby="budget-title">
+      <section class="card mt-5 rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 sm:p-[26px]" aria-labelledby="budget-title">
         <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p class="m-0 mb-1 text-label font-bold text-on-surface-variant uppercase">На текущий месяц</p>
@@ -139,7 +139,7 @@
         </div>
 
         <form id="budget-form" novalidate>
-          <div class="grid gap-x-4 min-[520px]:grid-cols-2">
+          <div class="grid gap-x-4 sm:grid-cols-2">
             <div class="mb-4 min-w-0">
               <label class="mb-[7px] block text-label-medium font-bold" for="budget-food">Еда, ₸</label>
               <input
@@ -196,7 +196,7 @@
               <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="budget-installments-error" role="alert"></p>
             </div>
 
-            <div class="mb-4 min-w-0 min-[520px]:col-span-2">
+            <div class="mb-4 min-w-0 sm:col-span-2">
               <label class="mb-[7px] block text-label-medium font-bold" for="budget-other">Другое, ₸</label>
               <input
                 class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container aria-invalid:border-error"
@@ -215,7 +215,7 @@
         </form>
       </section>
 
-      <section class="card mt-5 rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 [overflow-wrap:anywhere] min-[520px]:p-[26px]" aria-labelledby="report-title">
+      <section class="card mt-5 rounded-extra-large border border-outline-variant bg-surface-container p-5 shadow-level-1 [overflow-wrap:anywhere] sm:p-[26px]" aria-labelledby="report-title">
         <p class="m-0 mb-1 text-label font-bold text-on-surface-variant uppercase" id="report-period"></p>
         <h2 class="mb-4 text-title font-bold" id="report-title">Отчёт за месяц</h2>
 
@@ -247,7 +247,7 @@
           <output class="shrink-0 text-label-large font-extrabold whitespace-nowrap" id="month-budget-balance">0 ₸</output>
         </div>
 
-        <ul class="mb-4 grid list-none gap-px overflow-hidden rounded-large border border-outline-variant bg-outline-variant p-0 min-[520px]:grid-cols-2 [&_dd]:m-0 [&_output]:shrink-0 [&_output]:font-extrabold [&_output]:whitespace-nowrap" aria-label="Итоги по категориям">
+        <ul class="mb-4 grid list-none gap-px overflow-hidden rounded-large border border-outline-variant bg-outline-variant p-0 sm:grid-cols-2 [&_dd]:m-0 [&_output]:shrink-0 [&_output]:font-extrabold [&_output]:whitespace-nowrap" aria-label="Итоги по категориям">
           <li class="min-h-11 bg-surface p-[14px]">
             <p class="mb-[10px] font-extrabold">Еда</p>
             <dl class="m-0 grid gap-[7px]">
@@ -316,7 +316,7 @@
               </div>
             </dl>
           </li>
-          <li class="min-h-11 bg-surface p-[14px] min-[520px]:col-span-2">
+          <li class="min-h-11 bg-surface p-[14px] sm:col-span-2">
             <p class="mb-[10px] font-extrabold">Другое</p>
             <dl class="m-0 grid gap-[7px]">
               <div class="flex items-center justify-between gap-4">

@@ -533,8 +533,8 @@ function createExpenseActionButton(text, action, expense) {
   button.dataset.action = action;
   button.dataset.expenseId = expense.id;
   button.className = action === "delete"
-    ? "min-h-11 w-full cursor-pointer rounded-extra-large border border-error bg-surface px-[10px] text-label-medium font-extrabold text-error hover:bg-error-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-error/25 focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:translate-y-px active:bg-error-container motion-reduce:active:translate-y-0"
-    : "min-h-11 w-full cursor-pointer rounded-extra-large border border-outline bg-surface px-[10px] text-label-medium font-extrabold text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:translate-y-px active:bg-outline-variant motion-reduce:active:translate-y-0";
+    ? "min-h-12 w-full cursor-pointer rounded-extra-large border border-error bg-surface px-[10px] text-label-medium font-extrabold text-error hover:bg-error-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-error/25 focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:translate-y-px active:bg-error-container motion-reduce:active:translate-y-0"
+    : "min-h-12 w-full cursor-pointer rounded-extra-large border border-outline bg-surface px-[10px] text-label-medium font-extrabold text-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/25 focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:translate-y-px active:bg-outline-variant motion-reduce:active:translate-y-0";
   button.setAttribute("aria-label", `${text} трату ${expense.category} ${formatMoney(expense.amount)}`);
   return button;
 }

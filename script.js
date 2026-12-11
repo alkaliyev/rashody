@@ -205,6 +205,14 @@ budgetForm.addEventListener("submit", (event) => {
     return;
   }
 
+  const nextTotal = CATEGORY_NAMES.reduce((sum, category) => sum + nextLimits[category], 0);
+  if (!Number.isSafeInteger(nextTotal)) {
+    const firstField = budgetFields[CATEGORY_NAMES[0]];
+    showFieldError(firstField.input, firstField.error, "Сумма лимитов слишком большая");
+    firstField.input.focus();
+    return;
+  }
+
   budgetLimits = nextLimits;
   saveBudgetLimits();
   fillBudgetInputs();

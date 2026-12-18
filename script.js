@@ -266,7 +266,7 @@ function parseAmount(value) {
   }
 
   const amount = Number(normalized);
-  return Number.isSafeInteger(amount) && amount > 0 ? amount : null;
+  return !Number.isNaN(amount) && Number.isSafeInteger(amount) && amount > 0 ? amount : null;
 }
 
 function parseBudgetLimit(value) {
@@ -281,7 +281,7 @@ function parseBudgetLimit(value) {
   }
 
   const limit = Number(normalized);
-  return Number.isSafeInteger(limit) && limit >= 0 ? limit : null;
+  return !Number.isNaN(limit) && Number.isSafeInteger(limit) && limit >= 0 ? limit : null;
 }
 
 function formatMoney(amount) {

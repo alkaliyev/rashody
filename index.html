@@ -106,7 +106,8 @@
 
           <div class="mb-4">
             <label class="mb-[7px] block text-label-medium font-bold" for="date">Дата</label>
-            <input class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container" id="date" name="date" type="date" required>
+            <input class="min-h-12 w-full rounded-medium border border-outline bg-surface px-[13px] text-body text-on-surface focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-surface-container aria-invalid:border-error" id="date" name="date" type="date" aria-describedby="date-error" required>
+            <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="date-error" role="alert"></p>
           </div>
 
           <div class="mb-4">
@@ -116,10 +117,10 @@
               id="comment"
               name="comment"
               type="text"
-              maxlength="120"
               autocomplete="off"
               placeholder="Например, продукты"
             >
+            <p class="mt-[5px] mb-[-4px] min-h-[18px] text-label text-error" id="comment-error" role="alert"></p>
           </div>
 
           <div class="flex flex-wrap gap-2">

@@ -28,6 +28,8 @@ const categoryInput = document.querySelector("#category");
 const dateInput = document.querySelector("#date");
 const commentInput = document.querySelector("#comment");
 const amountError = document.querySelector("#amount-error");
+const dateError = document.querySelector("#date-error");
+const commentError = document.querySelector("#comment-error");
 const expenseList = document.querySelector("#expense-list");
 const emptyState = document.querySelector("#empty-state");
 const monthTotal = document.querySelector("#month-total");
@@ -113,11 +115,27 @@ form.addEventListener("submit", (event) => {
   }
 
   if (!dateInput.value) {
-    dateInput.reportValidity();
+    showFieldError(dateInput, dateError, "Укажите дату траты");
+    dateInput.focus();
+    return;
+  }
+
+  if (dateInput.value > getLocalDateValue(new Date())) {
+    showFieldError(dateInput, dateError, "Дата не может быть в будущем");
+    dateInput.focus();
+    return;
+  }
+
+  const rawComment = commentInput.value;
+  if ((rawComment.length > 0 && rawComment.trim() === "") || rawComment.length > 120) {
+    showFieldError(commentInput, commentError, "Комментарий: от 1 до 120 символов без одних пробелов");
+    commentInput.focus();
     return;
   }
 
   clearAmountError();
+  clearFieldError(dateInput, dateError);
+  clearFieldError(commentInput, commentError);
 
   const expense = {
     id: editingExpenseId || createId(),
@@ -154,6 +172,9 @@ amountInput.addEventListener("input", () => {
     clearAmountError();
   }
 });
+
+dateInput.addEventListener("input", () => clearFieldError(dateInput, dateError));
+commentInput.addEventListener("input", () => clearFieldError(commentInput, commentError));
 
 cancelEditButton.addEventListener("click", () => {
   leaveEditMode();
@@ -573,6 +594,8 @@ function clearExpenseFields() {
   amountInput.value = "";
   commentInput.value = "";
   clearAmountError();
+  clearFieldError(dateInput, dateError);
+  clearFieldError(commentInput, commentError);
   amountInput.focus();
 }
 
